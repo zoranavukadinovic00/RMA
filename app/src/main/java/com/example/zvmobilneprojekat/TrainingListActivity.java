@@ -2,8 +2,11 @@ package com.example.zvmobilneprojekat;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.Button;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -34,6 +37,7 @@ public class TrainingListActivity extends AppCompatActivity implements TrainingA
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle("Dostupni treninzi");
             getSupportActionBar().setDisplayShowTitleEnabled(true);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(false);
         }
     }
 
@@ -42,6 +46,12 @@ public class TrainingListActivity extends AppCompatActivity implements TrainingA
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         trainingManager = new TrainingManager(this);
+        Button btnTempProfile = findViewById(R.id.btnTempProfile);
+        btnTempProfile.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ProfileActivity.class);
+            intent.putExtra("current_user", currentUser);
+            startActivity(intent);
+        });
     }
 
     private void loadTrainings() {
@@ -61,6 +71,7 @@ public class TrainingListActivity extends AppCompatActivity implements TrainingA
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.main_menu, menu);
+        Log.d("TrainingList", "Menu created with " + menu.size() + " items");
         return true;
     }
 
