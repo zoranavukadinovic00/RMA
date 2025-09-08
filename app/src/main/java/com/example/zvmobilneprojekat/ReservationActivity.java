@@ -77,11 +77,11 @@ public class ReservationActivity extends AppCompatActivity implements TimeSlotAd
     @Override
     public void onTimeSlotClick(TimeSlot timeSlot) {
         if (timeSlot.isReserved()) {
-
+            // otkazivanje - ako je već rezervisan
             reservationManager.deleteReservationByUserAndDate(currentUser.getId(), timeSlot.getDate());
             Toast.makeText(this, "Rezervacija je otkazana!", Toast.LENGTH_SHORT).show();
         } else {
-
+            // rezervacija - ako nije rezervisan
             Reservation reservation = new Reservation(
                     currentUser.getId(),
                     selectedTraining.getId(),

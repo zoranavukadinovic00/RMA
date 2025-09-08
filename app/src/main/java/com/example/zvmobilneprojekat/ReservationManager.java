@@ -77,7 +77,7 @@ public class ReservationManager {
         return reservation;
     }
 
-
+    //dobijanje rez jednog korisnika
     public List<Reservation> getReservationsByUser(int userId) {
         List<Reservation> reservations = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();

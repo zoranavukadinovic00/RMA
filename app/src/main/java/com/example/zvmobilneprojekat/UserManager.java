@@ -81,6 +81,7 @@ public class UserManager {
 
     public User login(String username, String password) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
+
         Cursor cursor = db.rawQuery(
                 "SELECT * FROM " + DatabaseHelper.TABLE_NAME_USERS + " WHERE username=? AND password=? LIMIT 1",
                 new String[]{username, password}
@@ -104,6 +105,7 @@ public class UserManager {
     public boolean register(String username, String email, String password, String name, String lastName) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
 
+        // Provera da korisnik već ne postoji
         Cursor check = db.rawQuery(
                 "SELECT id FROM " + DatabaseHelper.TABLE_NAME_USERS + " WHERE username=? OR email=? LIMIT 1",
                 new String[]{username, email}
